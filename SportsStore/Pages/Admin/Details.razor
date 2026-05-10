@@ -1,0 +1,54 @@
+@page "/admin/products/details/{id:long}"
+@inherits OwningComponentBase<IStoreRepository>
+
+<h3 class="bg-info text-white text-center p-1">Details</h3>
+
+<table class="table table-sm table-boarded table-striped">
+    <tbody>
+        <tr>
+            <th>ID
+                <td>@Product?.ProductID</td>
+            </th>
+        </tr>
+        <tr>
+            <th>Name
+                <td>@Product?.Name</td>
+            </th>
+        </tr>
+        <tr>
+            <th>Description
+                <td>@Product?.Description</td>
+            </th>
+        </tr>
+        <tr>
+            <th>Category
+                <td>@Product?.Category</td>
+            </th>
+        </tr>
+        <tr>
+            <th>Price
+                <td>@Product?.Price.ToString("c")</td>
+            </th>
+        </tr>
+    </tbody>
+</table>
+
+<NavLink class="btn btn-secondary" href="@EditUrl">Edit</NavLink>
+<NavLink class="btn btn-secondary" href="/admin/products">Back</NavLink>
+
+@code {
+    [Inject]
+    public IStoreRepository? Repository { get; set; }
+
+    [Parameter]
+    public long Id { get; set; }
+
+    public Product? Product { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        Product = Repository?.Products.FirstOrDefault(p => p.ProductID == Id);
+    }
+
+    public string EditUrl => $"/admin/products/edit/{Product?.ProductID}";
+}

@@ -1,0 +1,43 @@
+@page "/admin/orders"
+@inherits OwningComponentBase<IOrderRepository> // Works like a constructor
+
+<OrderTable TableTitle="Unshipped Orders" Orders="UnshippedOrders" 
+    ButtonLabel="Ship" OrderSelected="ShipOrder"></OrderTable>
+<OrderTable TableTitle="Shipped Orders" Orders="ShippedOrders" 
+    ButtonLabel="Reset" OrderSelected="ResetOrder"></OrderTable>
+<button class="btn btn-info" @onclick="@(e => UpdateDate())">
+    Refresh Data
+</button>
+
+@code {
+    public IOrderRepository Repository => Service;
+
+    public IEnumerable<Order> AllOrders {get; set;} = Enumerable.Empty<Order>();
+    public IEnumerable<Order> UnshippedOrders {get; set;} = Enumerable.Empty<Order>();
+    public IEnumerable<Order> ShippedOrders {get; set;} = Enumerable.Empty<Order>();
+
+    protected async override Task OnInitializedAsync(){ //Blazor lifecycle method
+        await UpdateDate(); // loads automatically when this component is called
+    }
+
+    public async Task UpdateDate(){
+        AllOrders = await Repository.Orders.ToListAsync();
+        UnshippedOrders = AllOrders.Where(o => !o.Shipped);
+        ShippedOrders = AllOrders.Where(o => o.Shipped);
+    } 
+
+    public void ShipOrder(int id){
+        UpdateShipmentStatus(id, true);
+    }
+    public void ResetOrder(int id){
+        UpdateShipmentStatus(id, false);
+    }
+
+    private void UpdateShipmentStatus(int id, bool shipmentState){
+        Order? o = Repository.Orders.FirstOrDefault(o => o.OrderID == id);
+        if (o != null){
+            o.Shipped = shipmentState;
+            Repository.SaveOrder(o);
+        }
+    }
+}

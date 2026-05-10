@@ -1,0 +1,35 @@
+@page
+@model Order
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    
+                    <h2 class="card-title mb-4">Thank You for Your Order!</h2>
+                    
+                    <div class="alert alert-success" role="alert">
+                        <h4 class="alert-heading">Order Confirmed!</h4>
+                        <p>Your order has been successfully placed and is being processed.</p>
+                        <hr>
+                        <p class="mb-0">We'll ship your items as soon as possible. You will receive a confirmation email shortly.</p>
+                    </div>
+                    
+                    <p class="lead mt-4">
+                        We appreciate your business!
+                    </p>
+                    
+                    <div class="mt-5">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
